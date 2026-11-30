@@ -1,0 +1,9 @@
+/vendor/
+/.idea/
+/.phpunit.cache/
+composer.lock
+/docs/vendor/
+/docs/public/
+/CLAUDE.md
+/.claude/
+!/docs/composer.lock

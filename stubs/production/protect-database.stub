@@ -1,0 +1,7 @@
+    /**
+     * Blocks migrate:fresh, migrate:refresh, migrate:reset, migrate:rollback and db:wipe.
+     */
+    private function protectDatabase(): void
+    {
+        DB::prohibitDestructiveCommands($this->app->isProduction());
+    }

@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Not shipped with the Composer package
+/docs export-ignore
+/tests export-ignore
+/phpunit.xml.dist export-ignore

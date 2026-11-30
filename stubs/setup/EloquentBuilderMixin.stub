@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Mixins;
+
+use Closure;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
+
+class EloquentBuilderMixin
+{
+    /**
+     * Filters by the DataTables search box (search.value) on the given
+     * columns, "relation.column" pairs or named scopes.
+     */
+    public function allowedSearch(): Closure
+    {
+        return function (array $allowedSearches) {
+            /** @var Builder $this */
+            $value = trim(request('search.value', ''));
+
+            if (blank($value)) {
+                return $this;
+            }
+
+            $this->where(function ($query) use ($allowedSearches, $value) {
+                foreach ($allowedSearches as $column) {
+                    if ($query->hasNamedScope($column)) {
+                        $query->{$column}($value);
+
+                        continue;
+                    }
+
+                    if (Str::contains($column, '.')) {
+                        [$relation, $field] = explode('.', $column, 2);
+
+                        $query->orWhereHas($relation, function ($query) use ($field, $value) {
+                            $query->where($field, 'LIKE', "%{$value}%");
+                        });
+
+                        continue;
+                    }
+
+                    $query->orWhere($column, 'LIKE', "%{$value}%");
+                }
+            });
+
+            return $this;
+        };
+    }
+}

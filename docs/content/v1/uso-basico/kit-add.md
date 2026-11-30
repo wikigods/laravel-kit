@@ -1,0 +1,34 @@
+---
+title: kit:add
+weight: 3
+---
+
+Hay paquetes que solo usamos en algunos proyectos. No salen en `kit:install`; se instalan por nombre:
+
+```bash
+php artisan kit:add captcha sitemap
+```
+
+Sin nombres muestra un menú para elegirlos.
+
+| Feature | Paquete | Al instalar |
+|---|---|---|
+| `ban` | mchev/banhammer | Publica la configuración y las migraciones |
+| `barcode` | milon/barcode | — |
+| `socialite` | laravel/socialite | Agrega el proveedor `github` a `config/services.php` y sus variables al `.env` |
+| `backup` | spatie/laravel-backup | Publica la configuración |
+| `csp` | spatie/laravel-csp | Publica la configuración |
+| `feed` | spatie/laravel-feed | Publica la configuración |
+| `sitemap` | spatie/laravel-sitemap | Publica la configuración |
+| `captcha` | anhskohbo/no-captcha | Publica la configuración y agrega `NOCAPTCHA_SECRET` y `NOCAPTCHA_SITEKEY` al `.env` |
+| `paratest` | brianium/paratest | Se instala en `require-dev` |
+
+Igual que `kit:install`, los que ya están instalados se saltan. Usa `--force` para reinstalarlos.
+
+Las variables del `.env` solo se agregan si no existen, así que no se pisan los valores que ya pusiste.
+
+## Al terminar
+
+- **ban**: agrega el trait `Bannable` a los modelos que se puedan banear.
+- **backup**: programa `backup:run` y `backup:clean` en `routes/console.php`.
+- **socialite**: agrega en `config/services.php` los proveedores que uses además de GitHub.

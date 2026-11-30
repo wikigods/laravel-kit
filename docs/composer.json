@@ -1,0 +1,22 @@
+{
+    "name": "wikigods/laravel-kit-docs",
+    "description": "Generador de la documentación de Laravel Kit (tema PrettyDocs).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "league/commonmark": "^2.7",
+        "symfony/yaml": "^7.0"
+    },
+    "scripts": {
+        "build": "@php build.php",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php build.php",
+            "@php -S localhost:8080 -t public"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

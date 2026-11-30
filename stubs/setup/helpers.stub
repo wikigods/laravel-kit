@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Support\Facades\Storage;
+
+if (! function_exists('wg_active')) {
+    /**
+     * The CSS class when the current route matches (menus).
+     */
+    function wg_active(string|array $name, string $class = 'active'): string
+    {
+        return request()->routeIs($name) ? $class : '';
+    }
+}
+
+if (! function_exists('wg_image')) {
+    /**
+     * Public URL of a stored image, or a placeholder when there is none.
+     */
+    function wg_image(?string $url): string
+    {
+        return $url ? Storage::url($url) : 'https://dummyimage.com/640x480/6366f1/FFFFFF.png&text=NO+IMAGE';
+    }
+}

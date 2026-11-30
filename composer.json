@@ -1,0 +1,55 @@
+{
+    "name": "wikigods/laravel-kit",
+    "description": "Estandariza la configuración de proyectos Laravel: ajustes base, features y paquetes.",
+    "keywords": ["laravel", "kit", "setup", "installer"],
+    "homepage": "https://wikigods.github.io/laravel-kit/",
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "wikigods",
+            "homepage": "https://github.com/wikigods"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/wikigods/laravel-kit/issues",
+        "source": "https://github.com/wikigods/laravel-kit",
+        "docs": "https://wikigods.github.io/laravel-kit/"
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^13.0",
+        "illuminate/filesystem": "^13.0",
+        "illuminate/process": "^13.0",
+        "illuminate/support": "^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wikigods\\LaravelKit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Wikigods\\LaravelKit\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Wikigods\\LaravelKit\\KitServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

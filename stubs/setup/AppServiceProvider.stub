@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Providers;
+
+use App\Mixins\EloquentBuilderMixin;
+use App\Models\PersonalAccessToken;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
+use Laravel\Sanctum\Sanctum;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * The path to your application's "home" route.
+     *
+     * Typically, users are redirected here after authentication.
+     */
+    public const string HOME = '/admin';
+
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        $this->registerSanctum();
+        $this->registerPaginator();
+        $this->registerResourceVerbs();
+        $this->registerUrlForceScheme();
+        $this->registerMixins();
+        $this->registerTranslations();
+        $this->registerPasswordDefaults();
+    }
+
+    private function registerSanctum(): void
+    {
+        Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
+    }
+
+    private function registerPaginator(): void
+    {
+        Paginator::useBootstrapFive();
+    }
+
+    private function registerResourceVerbs(): void
+    {
+        Route::resourceVerbs([
+            'create' => 'crear',
+            'edit' => 'editar',
+        ]);
+    }
+
+    private function registerUrlForceScheme(): void
+    {
+        URL::forceHttps($this->app->isProduction());
+    }
+
+    private function registerMixins(): void
+    {
+        Builder::mixin(new EloquentBuilderMixin);
+    }
+
+    /**
+     * Own translations in lang/app win over Laravel Lang (lang/es.json).
+     */
+    private function registerTranslations(): void
+    {
+        $this->app['translation.loader']->addPath(lang_path('app'));
+    }
+
+    private function registerPasswordDefaults(): void
+    {
+        Password::defaults(fn (): Password => Password::min(8)->mixedCase()->numbers());
+    }
+}
