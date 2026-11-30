@@ -48,6 +48,10 @@ Para que aparezca en `kit:install`, agrégalo a `Kit::features()`.
 | `publishesTags(...$tags)` | `vendor:publish --tag=` |
 | `publishesProvider($provider, $tag)` | `vendor:publish --provider=` (y `--tag=` si se indica) |
 | `hasConfigOverrides($archivo, $reemplazos)` | Reemplazos literales en un archivo de `config/` |
+| `replacesInFile($archivo, $reemplazos)` | Reemplazos literales en cualquier archivo del proyecto |
+| `appendsToFile($archivo, $bloque)` | Agrega un bloque al final de un archivo, una sola vez |
+| `addsViteInput(...$entradas)` | Entradas en `laravel({ input: [...] })` |
+| `addsVitePlugin($import, $plugin)` | Plugin en `vite.config.js` con su import |
 | `hasStubs($carpeta)` | Copia `stubs/features/{carpeta}` al proyecto |
 | `addsTraitToModel($modelo, $trait)` | Trait que agrega a un modelo |
 | `appendsToEnv($variables)` | Variables para el `.env` (solo las que faltan) |
@@ -65,6 +69,8 @@ Las versiones tienen que llevar restricción. `requires('vendor/paquete', '*')` 
     "'AutoFormat.AutoParagraph' => true," => "'AutoFormat.AutoParagraph' => false,",
 ])
 ```
+
+Todo lo que hacen estos métodos lo deshace `kit:remove`.
 
 ## Stubs
 

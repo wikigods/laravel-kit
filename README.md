@@ -29,7 +29,7 @@ Después aplica la configuración base:
 php artisan kit:setup
 ```
 
-Por defecto deja el proyecto en español y con la zona horaria `America/Lima`. Para otro idioma:
+Por defecto deja el proyecto en español, con la zona horaria `America/Lima` y Bootstrap 5 + Sass + Vue en lugar de Tailwind. Para otro idioma:
 
 ``` bash
 php artisan kit:setup --locale=en
@@ -41,12 +41,12 @@ Y los paquetes:
 php artisan kit:install
 ```
 
-Muestra un menú con los features que usamos en casi todos los proyectos ya marcados (permisos, breadcrumbs, DataTables, Excel, Reverb...). También acepta `--all`, `--only=` y `--except=`.
+Muestra un menú con los features que usamos en casi todos los proyectos ya marcados (panel admin con AdminLV, permisos, breadcrumbs, DataTables, Excel, Reverb...). También acepta `--all`, `--only=` y `--except=`.
 
 Los paquetes que solo se usan en algunos proyectos se instalan por nombre:
 
 ``` bash
-php artisan kit:add captcha sitemap
+php artisan kit:add captcha sitemap calendar pwa
 ```
 
 Otros comandos:

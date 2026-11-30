@@ -26,11 +26,12 @@ Con `--no-interaction` y sin opciones instala los que vienen marcados.
 | `core` | mews/purifier, intervention/image | siempre |
 | `lang` | laravel-lang/common | siempre |
 | `auth` | laravel/ui | sí |
-| `admin` | admin-lv, bootstrap, jquery, select2, sweetalert2, toastr, chart.js, vue | sí |
+| `admin` | admin-lv, jquery, select2, sweetalert2, toastr, air-datepicker, chart.js | sí |
+| `frontend` | — (sitio público con Bootstrap y Vue) | no |
 | `permission` | spatie/laravel-permission | sí |
 | `activity-log` | spatie/laravel-activitylog | sí |
 | `breadcrumbs` | diglactic/laravel-breadcrumbs | sí |
-| `data-tables` | yajra/laravel-datatables-oracle, datatables.net-bs5 | sí |
+| `data-tables` | yajra/laravel-datatables-oracle, datatables.net-bs5 (necesita `admin`) | sí |
 | `pdf` | barryvdh/laravel-dompdf | sí |
 | `fpdi` | setasign/fpdf, setasign/fpdi | no |
 | `excel` | maatwebsite/excel | sí |
@@ -46,15 +47,20 @@ Además de instalar los paquetes:
 
 - **core**: publica `config/purifier.php` con `AutoFormat.AutoParagraph` y `AutoFormat.RemoveEmpty` en `false`.
 - **lang**: ejecuta `lang:add` con el idioma del proyecto.
-- **auth**: ejecuta `ui bootstrap --auth`.
+- **auth**: ejecuta `ui:auth` (vistas, controladores y rutas). No toca Vite ni Sass: eso ya lo dejó `kit:setup`.
+- **admin**: convierte `app.scss` y `bootstrap.js` del frontend base en los del panel. Cambia el `@import` de Bootstrap por los CSS de AdminLV y agrega a `bootstrap.js` jQuery, AdminLV, SweetAlert2, Toastr, AirDatepicker, `window.select2()` y los formularios `data-submit-once`.
+- **frontend**: crea `resources/sass/site.scss` y `resources/js/site.js` para el sitio público y los agrega a `input` de `vite.config.js`.
 - **permission**: publica la configuración y la migración, crea `App\Models\Role` y `App\Models\Permission`, apunta la configuración a esos modelos, agrega `HasRoles` a `User`, registra los alias `role`, `permission` y `role_or_permission`, y crea `PermissionSeeder` y `RoleSeeder` (llamados desde `DatabaseSeeder`).
 - **activity-log**: publica la configuración y las migraciones.
 - **breadcrumbs**: publica la configuración con la vista `admin.partials._breadcrumbs`, crea esa vista y `routes/breadcrumbs.php`.
-- **data-tables**, **pdf**, **excel**: publican su configuración.
+- **data-tables**: publica la configuración y agrega DataTables a `bootstrap.js` (después del bloque de `admin`).
+- **pdf**, **excel**: publican su configuración.
 - **realtime**: ejecuta `install:broadcasting --reverb`.
 - **testing**: ejecuta `dusk:install`.
 
-Los paquetes de Composer se instalan con un solo `composer require` (y otro con `--dev`), y los de npm con un solo `pnpm add` o `npm install`.
+Los paquetes de Composer se instalan con un solo `composer require` (y otro con `--dev`), y los de npm con un solo `pnpm add -D` o `npm install --save-dev`.
+
+El panel usa `app.scss` y `app.js`, que es lo que cargan las vistas de `ui:auth`. El sitio público, si lo agregas, va en `site.scss` y `site.js`.
 
 ## Ejecutarlo de nuevo
 

@@ -43,8 +43,17 @@ abstract class Feature
     /** @var array<int, array{provider: class-string, tag: ?string}> */
     public array $publishProviders = [];
 
-    /** @var array<string, array<string, string>> config file => [search => replace] */
-    public array $configOverrides = [];
+    /** @var array<string, array<string, string>> project file => [search => replace] */
+    public array $replacements = [];
+
+    /** @var array<string, array<int, string>> project file => blocks appended once */
+    public array $appends = [];
+
+    /** @var array<int, string> entries added to laravel({ input: [...] }) */
+    public array $viteInputs = [];
+
+    /** @var array<int, array{import: string, plugin: string}> */
+    public array $vitePlugins = [];
 
     /** Folder inside stubs/features with the files to copy. */
     public ?string $stubs = null;
@@ -188,7 +197,47 @@ abstract class Feature
      */
     public function hasConfigOverrides(string $file, array $replacements): static
     {
-        $this->configOverrides[$file] = [...$this->configOverrides[$file] ?? [], ...$replacements];
+        return $this->replacesInFile("config/{$file}", $replacements);
+    }
+
+    /**
+     * Literal replacements in any file of the project. kit:remove undoes them.
+     *
+     * @param  array<string, string>  $replacements  search => replace
+     */
+    public function replacesInFile(string $file, array $replacements): static
+    {
+        $this->replacements[$file] = [...$this->replacements[$file] ?? [], ...$replacements];
+
+        return $this;
+    }
+
+    /**
+     * A block appended once at the end of a file (imports in resources/js/bootstrap.js...).
+     */
+    public function appendsToFile(string $file, string $block): static
+    {
+        if (! in_array($block, $this->appends[$file] ?? [], true)) {
+            $this->appends[$file][] = $block;
+        }
+
+        return $this;
+    }
+
+    public function addsViteInput(string ...$inputs): static
+    {
+        $this->viteInputs = $this->merge($this->viteInputs, $inputs);
+
+        return $this;
+    }
+
+    /**
+     * A plugin in vite.config.js: its import line and the call, indented with
+     * 8 spaces and without the final comma.
+     */
+    public function addsVitePlugin(string $import, string $plugin): static
+    {
+        $this->vitePlugins[] = ['import' => $import, 'plugin' => $plugin];
 
         return $this;
     }

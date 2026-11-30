@@ -4,6 +4,8 @@ namespace Wikigods\LaravelKit\Support;
 
 use Illuminate\Contracts\Process\ProcessResult;
 use Illuminate\Process\Factory;
+use RuntimeException;
+use Wikigods\LaravelKit\Context;
 
 /**
  * Adds npm packages with the project's package manager (pnpm or npm).
@@ -62,6 +64,110 @@ class Npm
         }
 
         return $command;
+    }
+
+    /**
+     * Runs a pnpm/npm command. pnpm 11 fails when a package has build scripts
+     * nobody approved (esbuild, @parcel/watcher, admin-lv): like in the projects,
+     * they are added to allowBuilds in pnpm-workspace.yaml as false and the
+     * command runs again.
+     *
+     * @param  array<int, string>  $command
+     */
+    public function run(Context $context, array $command): void
+    {
+        try {
+            $context->run($command);
+        } catch (RuntimeException $exception) {
+            $ignored = $this->ignoredBuilds($exception->getMessage());
+
+            if ($ignored === [] || ! $this->denyBuilds($ignored)) {
+                throw $exception;
+            }
+
+            $context->run($command);
+        }
+
+        $this->settleBuilds();
+    }
+
+    /**
+     * pnpm writes "set this to true or false" in allowBuilds and keeps failing
+     * on every command (even "pnpm run build") until it is answered: false.
+     */
+    public function settleBuilds(): bool
+    {
+        $path = $this->basePath.DIRECTORY_SEPARATOR.'pnpm-workspace.yaml';
+
+        if (! is_file($path)) {
+            return false;
+        }
+
+        $original = (string) file_get_contents($path);
+        $content = (string) preg_replace('/^(\s+[^:\n]+:)[ \t]*set this to true or false[ \t]*$/m', '$1 false', $original);
+
+        if ($content === $original) {
+            return false;
+        }
+
+        file_put_contents($path, $content);
+
+        return true;
+    }
+
+    /**
+     * @return array<int, string> package names from "Ignored build scripts: esbuild@0.28.2, ..."
+     */
+    public function ignoredBuilds(string $output): array
+    {
+        if (! preg_match('/Ignored build scripts:\s*(.+?)(?:\.\s|\s+Run\s|$)/s', $output, $match)) {
+            return [];
+        }
+
+        return array_values(array_filter(array_map(
+            fn (string $package) => (string) preg_replace('/(?<=.)@[^@]*$/', '', trim($package)),
+            explode(',', $match[1]),
+        )));
+    }
+
+    /**
+     * Sets the packages as "false" in allowBuilds of pnpm-workspace.yaml.
+     *
+     * @param  array<int, string>  $packages
+     */
+    public function denyBuilds(array $packages): bool
+    {
+        $path = $this->basePath.DIRECTORY_SEPARATOR.'pnpm-workspace.yaml';
+        $content = is_file($path) ? str_replace("\r\n", "\n", (string) file_get_contents($path)) : '';
+        $original = $content;
+
+        if (! preg_match('/^allowBuilds:\s*$/m', $content)) {
+            $content = rtrim($content).($content === '' ? '' : "\n")."allowBuilds:\n";
+        }
+
+        foreach ($packages as $package) {
+            $key = preg_quote($package, '/');
+            $line = '  '.(str_starts_with($package, '@') ? "'{$package}'" : $package).': false';
+
+            if (preg_match("/^(  ['\"]?{$key}['\"]?:)[ \\t]*(.*)$/m", $content, $existing)) {
+                // A placeholder written by pnpm ("set this to true or false") becomes false; a decision stays.
+                if (! in_array(trim($existing[2]), ['true', 'false'], true)) {
+                    $content = (string) preg_replace("/^(  ['\"]?{$key}['\"]?:).*$/m", '$1 false', $content, 1);
+                }
+
+                continue;
+            }
+
+            $content = (string) preg_replace('/^allowBuilds:\s*\n/m', "allowBuilds:\n{$line}\n", $content, 1);
+        }
+
+        if ($content === $original) {
+            return false;
+        }
+
+        file_put_contents($path, rtrim($content)."\n");
+
+        return true;
     }
 
     /**

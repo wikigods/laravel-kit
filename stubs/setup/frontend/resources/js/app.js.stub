@@ -1,0 +1,17 @@
+import './bootstrap';
+import { createApp } from 'vue';
+
+/**
+ * Vue only mounts the interactive pieces of a page: an element with
+ * data-vue="NotificationBell" gets components/NotificationBell.vue,
+ * with its props in data-props.
+ */
+const components = import.meta.glob('./components/**/*.vue', { eager: true });
+
+document.querySelectorAll('[data-vue]').forEach((element) => {
+    const entry = Object.entries(components).find(([path]) => path.endsWith(`/${element.dataset.vue}.vue`));
+
+    if (entry) {
+        createApp(entry[1].default, JSON.parse(element.dataset.props ?? '{}')).mount(element);
+    }
+});

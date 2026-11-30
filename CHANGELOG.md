@@ -4,6 +4,24 @@ Todos los cambios importantes de `laravel-kit` se documentan en este archivo.
 
 ## Next
 
+## 1.1.0 - 2026-11-30
+
+### Added
+
+- Frontend base en `kit:setup`: quita Tailwind e instala Bootstrap 5, Sass, Vue, axios y Font Awesome, con el `vite.config.js` de los proyectos y `resources/sass/app.scss`, `_variables.scss`, `resources/js/app.js` y `bootstrap.js`.
+- Feature `frontend` (no marcado): sitio público en `site.scss` y `site.js`, agregados a `vite.config.js`.
+- Features opcionales de frontend en `kit:add`: `calendar`, `dropzone`, `editor`, `quill`, `sortable`, `pwa` y `maps`.
+- `Feature`: `replacesInFile()`, `appendsToFile()`, `addsViteInput()` y `addsVitePlugin()`. `kit:remove` los deshace.
+- Utilidades `Block` y `ViteConfig`.
+- Con pnpm 11, los scripts de compilación sin aprobar se agregan a `allowBuilds` en `pnpm-workspace.yaml` como `false`.
+
+### Changed
+
+- `admin` convierte `app.scss` y `bootstrap.js` del frontend base en los del panel (AdminLV, jQuery, Select2, SweetAlert2, Toastr, AirDatepicker).
+- `data-tables` depende de `admin` y agrega DataTables a `bootstrap.js`.
+- `auth` ejecuta `ui:auth` en vez de `ui bootstrap --auth`, para no pisar Vite ni Sass.
+- Los paquetes de npm de los features se instalan en `devDependencies`, como en los proyectos.
+
 ## 1.0.1 - 2026-11-30
 
 ### Fixed

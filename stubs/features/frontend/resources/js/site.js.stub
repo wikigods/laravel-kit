@@ -1,0 +1,23 @@
+import * as bootstrap from 'bootstrap';
+window.bootstrap = bootstrap;
+
+import axios from 'axios';
+window.axios = axios;
+window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+import { createApp } from 'vue';
+
+/**
+ * Vue only mounts the interactive pieces of a page: an element with
+ * data-vue="Newsletter" gets components/site/Newsletter.vue,
+ * with its props in data-props.
+ */
+const components = import.meta.glob('./components/site/**/*.vue', { eager: true });
+
+document.querySelectorAll('[data-vue]').forEach((element) => {
+    const entry = Object.entries(components).find(([path]) => path.endsWith(`/${element.dataset.vue}.vue`));
+
+    if (entry) {
+        createApp(entry[1].default, JSON.parse(element.dataset.props ?? '{}')).mount(element);
+    }
+});

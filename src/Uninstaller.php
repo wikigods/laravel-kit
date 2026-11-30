@@ -5,6 +5,7 @@ namespace Wikigods\LaravelKit;
 use Closure;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use Wikigods\LaravelKit\Support\Block;
 use Wikigods\LaravelKit\Support\Composer;
 use Wikigods\LaravelKit\Support\Manifest;
 use Wikigods\LaravelKit\Support\Npm;
@@ -12,6 +13,7 @@ use Wikigods\LaravelKit\Support\PhpFile;
 use Wikigods\LaravelKit\Support\Pristine;
 use Wikigods\LaravelKit\Support\Result;
 use Wikigods\LaravelKit\Support\Stub;
+use Wikigods\LaravelKit\Support\ViteConfig;
 
 /**
  * Removes installed features: first the code the kit added (traits,
@@ -44,6 +46,9 @@ class Uninstaller
             $this->removeTraits($feature);
             $this->removeMiddleware($feature);
             $this->removeSeeders($feature);
+            $this->removeBlocks($feature);
+            $this->undoReplacements($feature);
+            $this->removeFromVite($feature);
             $kept = [...$kept, ...$this->removeStubs($feature)];
         }
 
@@ -59,6 +64,44 @@ class Uninstaller
         $manifest->save();
 
         return $kept;
+    }
+
+    private function removeBlocks(Feature $feature): void
+    {
+        foreach ($feature->appends as $file => $blocks) {
+            foreach ($blocks as $block) {
+                Block::remove($this->context->path($file), $block);
+            }
+        }
+    }
+
+    /**
+     * The replacements go back: what the feature wrote becomes what was there.
+     */
+    private function undoReplacements(Feature $feature): void
+    {
+        foreach ($feature->replacements as $file => $replacements) {
+            Block::replace($this->context->path($file), array_flip($replacements));
+        }
+    }
+
+    private function removeFromVite(Feature $feature): void
+    {
+        $vite = new ViteConfig($this->context->path('vite.config.js'));
+
+        if (! $vite->exists() || ($feature->viteInputs === [] && $feature->vitePlugins === [])) {
+            return;
+        }
+
+        foreach ($feature->viteInputs as $input) {
+            $vite->removeInput($input);
+        }
+
+        foreach ($feature->vitePlugins as ['import' => $import, 'plugin' => $plugin]) {
+            $vite->removePlugin($import, $plugin);
+        }
+
+        $vite->save();
     }
 
     private function removeTraits(Feature $feature): void
@@ -173,7 +216,10 @@ class Uninstaller
                 continue;
             }
 
-            $this->context->run($command($packages));
+            // pnpm/npm go through Npm::run, which handles the build scripts of pnpm 11.
+            str_starts_with($label, 'composer')
+                ? $this->context->run($command($packages))
+                : $npm->run($this->context, $command($packages));
             ($this->report)($label.': '.implode(', ', $packages), Result::Removed);
         }
     }

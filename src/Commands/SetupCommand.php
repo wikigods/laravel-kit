@@ -8,6 +8,7 @@ use Wikigods\LaravelKit\Context;
 use Wikigods\LaravelKit\Setup\ConfigureApp;
 use Wikigods\LaravelKit\Setup\ConfigureBootstrap;
 use Wikigods\LaravelKit\Setup\ConfigureEnv;
+use Wikigods\LaravelKit\Setup\ConfigureFrontend;
 use Wikigods\LaravelKit\Setup\ConfigureUser;
 use Wikigods\LaravelKit\Setup\CreateStructure;
 use Wikigods\LaravelKit\Setup\InstallApi;
@@ -41,6 +42,7 @@ class SetupCommand extends Command
             ConfigureBootstrap::class,
             CreateStructure::class,
             PublishProvider::class,
+            ConfigureFrontend::class,
             LinkStorage::class,
         ];
     }

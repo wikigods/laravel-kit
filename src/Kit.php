@@ -34,6 +34,7 @@ class Kit
             Features\LangFeature::class,
             Features\AuthFeature::class,
             Features\AdminFeature::class,
+            Features\FrontendFeature::class,
             Features\PermissionFeature::class,
             Features\ActivityLogFeature::class,
             Features\BreadcrumbsFeature::class,
@@ -76,6 +77,13 @@ class Kit
             Features\Optional\SitemapFeature::class,
             Features\Optional\CaptchaFeature::class,
             Features\Optional\ParatestFeature::class,
+            Features\Optional\CalendarFeature::class,
+            Features\Optional\DropzoneFeature::class,
+            Features\Optional\EditorFeature::class,
+            Features\Optional\QuillFeature::class,
+            Features\Optional\SortableFeature::class,
+            Features\Optional\PwaFeature::class,
+            Features\Optional\MapsFeature::class,
         ];
     }
 

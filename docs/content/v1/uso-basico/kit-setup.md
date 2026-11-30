@@ -109,6 +109,53 @@ public function boot(): void
 
 Solo se reemplaza si es el que viene con Laravel. Si ya lo modificaste, el kit lo deja como está.
 
+### Frontend
+
+Laravel 13 viene con Tailwind. El kit lo cambia por lo que usamos en los proyectos: Bootstrap 5 con Sass y Vue.
+
+- Quita `tailwindcss`, `@tailwindcss/vite` y `resources/css/app.css`.
+- Instala en `devDependencies`: `sass`, `esbuild`, `vue`, `@vitejs/plugin-vue`, `bootstrap`, `@popperjs/core`, `axios` y `@fortawesome/fontawesome-free`.
+- Reemplaza `vite.config.js` (solo si es el de Laravel):
+
+```js
+plugins: [
+    laravel({
+        input: [
+            'resources/sass/app.scss',
+            'resources/js/app.js',
+        ],
+        refresh: true,
+    }),
+    vue({ /* transformAssetUrls */ }),
+],
+resolve: {
+    alias: {
+        vue: 'vue/dist/vue.esm-bundler.js',
+    },
+},
+css: {
+    preprocessorOptions: {
+        scss: { api: 'modern-compiler', silenceDeprecations: [/* ... */] },
+    },
+},
+build: {
+    cssMinify: 'esbuild',
+},
+```
+
+- Crea `resources/sass/app.scss`, `resources/sass/_variables.scss`, `resources/js/bootstrap.js` y `resources/js/app.js`.
+
+`app.js` monta Vue solo en las piezas que lo necesitan:
+
+```html
+<div data-vue="NotificationBell" data-props='{"count": 3}'></div>
+```
+
+Busca `resources/js/components/**/NotificationBell.vue` y lo monta con esas props.
+
+> [!NOTE]
+> Con pnpm 11, si un paquete trae scripts de compilación sin aprobar (`esbuild`, `@parcel/watcher`, `admin-lv`), el kit los agrega a `allowBuilds` en `pnpm-workspace.yaml` con `false`, como en los proyectos.
+
 ### storage:link
 
 Crea el enlace `public/storage`.

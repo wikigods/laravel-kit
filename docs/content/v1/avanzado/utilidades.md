@@ -33,7 +33,11 @@ También tiene `addTrait()`, `addProperty()`, `addToBlock()`, `addMiddlewareAlia
 
 ## Composer y Npm
 
-Ejecutan un solo `composer require` (o `pnpm add` / `npm install`) con los paquetes que faltan.
+Ejecutan un solo `composer require` (o `pnpm add` / `npm install`) con los paquetes que faltan. `Npm::run()` resuelve el error de pnpm 11 con los scripts de compilación sin aprobar.
+
+## Block y ViteConfig
+
+`Block` agrega o quita un bloque de texto de un archivo (`bootstrap.js`, `app.scss`) sin duplicarlo, y hace reemplazos literales. `ViteConfig` agrega o quita entradas de `input` y plugins de `vite.config.js`.
 
 ## Manifest
 

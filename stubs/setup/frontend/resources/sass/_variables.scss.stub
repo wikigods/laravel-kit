@@ -1,0 +1,19 @@
+// Body
+$body-bg: #f4f6f9;
+
+// Typography
+$font-family-sans-serif: 'Source Sans 3', system-ui, sans-serif;
+$font-size-base: 0.9rem;
+$line-height-base: 1.6;
+
+// Brand
+$brand: #0d6efd;
+$brand-dark: #0a58ca;
+$brand-light: #cfe2ff;
+
+// Text
+$text-color: #212529;
+$text-muted: #6c757d;
+
+// Bootstrap
+$primary: $brand;

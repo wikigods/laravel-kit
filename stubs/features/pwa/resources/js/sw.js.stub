@@ -1,0 +1,27 @@
+/**
+ * Service worker: keeps the compiled assets so the app opens without
+ * internet. Vite replaces self.__WB_MANIFEST with the list of the build.
+ */
+const ASSETS = self.__WB_MANIFEST.map((entry) => (entry.url.startsWith('/') ? entry.url : `/build/${entry.url}`));
+const CACHE = `assets-${[...ASSETS.join('|')].reduce((hash, char) => ((hash << 5) - hash + char.charCodeAt(0)) | 0, 0)}`;
+
+self.addEventListener('install', (event) => {
+    event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+    self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys()
+            .then((keys) => Promise.all(keys.filter((key) => key.startsWith('assets-') && key !== CACHE).map((key) => caches.delete(key))))
+            .then(() => self.clients.claim()),
+    );
+});
+
+self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET') {
+        return;
+    }
+
+    event.respondWith(caches.match(event.request).then((cached) => cached ?? fetch(event.request)));
+});

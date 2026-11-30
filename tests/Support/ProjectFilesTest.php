@@ -71,6 +71,37 @@ class ProjectFilesTest extends TestCase
     }
 
     #[Test]
+    public function pnpm_builds_nobody_approved_are_set_to_false_and_the_command_runs_again(): void
+    {
+        touch($this->project.'/pnpm-lock.yaml');
+        file_put_contents($this->project.'/pnpm-workspace.yaml', "allowBuilds:\n  esbuild: set this to true or false\n  sharp: true\n  admin-lv: set this to true or false\n");
+        $failed = false;
+
+        \Illuminate\Support\Facades\Process::fake(function () use (&$failed) {
+            if (! $failed) {
+                $failed = true;
+
+                return \Illuminate\Support\Facades\Process::result(
+                    output: 'devDependencies: + bootstrap 5.3.9',
+                    errorOutput: '[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: @parcel/watcher@2.6.0, esbuild@0.28.2. Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.',
+                    exitCode: 1,
+                );
+            }
+
+            return \Illuminate\Support\Facades\Process::result();
+        });
+
+        $npm = new Npm($this->project);
+        $npm->run(new \Wikigods\LaravelKit\Context($this->project), $npm->addCommand(['bootstrap' => '^5.3.8'], dev: true));
+
+        \Illuminate\Support\Facades\Process::assertRanTimes(fn ($process) => $process->command === ['pnpm', 'add', '-D', 'bootstrap@^5.3.8'], 2);
+        $this->assertSame(
+            "allowBuilds:\n  '@parcel/watcher': false\n  esbuild: false\n  sharp: true\n  admin-lv: false\n",
+            str_replace("\r\n", "\n", file_get_contents($this->project.'/pnpm-workspace.yaml')),
+        );
+    }
+
+    #[Test]
     public function the_manifest_keeps_the_first_install_date(): void
     {
         $manifest = new Manifest($this->project);

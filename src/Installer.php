@@ -5,6 +5,7 @@ namespace Wikigods\LaravelKit;
 use Closure;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use Wikigods\LaravelKit\Support\Block;
 use Wikigods\LaravelKit\Support\Composer;
 use Wikigods\LaravelKit\Support\Env;
 use Wikigods\LaravelKit\Support\Manifest;
@@ -12,6 +13,7 @@ use Wikigods\LaravelKit\Support\Npm;
 use Wikigods\LaravelKit\Support\PhpFile;
 use Wikigods\LaravelKit\Support\Result;
 use Wikigods\LaravelKit\Support\Stub;
+use Wikigods\LaravelKit\Support\ViteConfig;
 
 /**
  * Installs a list of features: one composer require (prod and dev), one npm
@@ -87,8 +89,10 @@ class Installer
             $wasInstalled = $manifest->has($feature->name);
             $changes = [
                 $this->publish($feature),
-                $this->overrideConfig($feature),
+                $this->replaceInFiles($feature),
                 $this->copyStubs($feature),
+                $this->appendBlocks($feature),
+                $this->configureVite($feature),
                 $this->addTraits($feature),
                 $this->appendEnv($feature),
                 $this->registerMiddleware($feature),
@@ -128,7 +132,10 @@ class Installer
                 continue;
             }
 
-            $this->context->run($command($packages));
+            // pnpm/npm go through Npm::run, which handles the build scripts of pnpm 11.
+            str_starts_with($label, 'composer')
+                ? $this->context->run($command($packages))
+                : $npm->run($this->context, $command($packages));
             ($this->report)($label.': '.implode(', ', array_keys($packages)), Result::Installed);
         }
     }
@@ -165,25 +172,56 @@ class Installer
         return false;
     }
 
-    private function overrideConfig(Feature $feature): bool
+    private function replaceInFiles(Feature $feature): bool
     {
         $changed = false;
 
-        foreach ($feature->configOverrides as $file => $replacements) {
-            $path = $this->context->path("config/{$file}");
+        foreach ($feature->replacements as $file => $replacements) {
+            $changed = Block::replace($this->context->path($file), $replacements) || $changed;
+        }
 
-            if (! is_file($path)) {
-                continue;
-            }
+        return $changed;
+    }
 
-            $original = (string) file_get_contents($path);
-            $content = strtr($original, $replacements);
+    /**
+     * Runs after copyStubs, so a block can go into a file the feature itself creates.
+     */
+    private function appendBlocks(Feature $feature): bool
+    {
+        $changed = false;
 
-            if ($content !== $original) {
-                file_put_contents($path, $content);
-                $changed = true;
+        foreach ($feature->appends as $file => $blocks) {
+            foreach ($blocks as $block) {
+                $changed = Block::append($this->context->path($file), $block) || $changed;
             }
         }
+
+        return $changed;
+    }
+
+    private function configureVite(Feature $feature): bool
+    {
+        if ($feature->viteInputs === [] && $feature->vitePlugins === []) {
+            return false;
+        }
+
+        $vite = new ViteConfig($this->context->path('vite.config.js'));
+
+        if (! $vite->exists()) {
+            return false;
+        }
+
+        $changed = false;
+
+        foreach ($feature->viteInputs as $input) {
+            $changed = $vite->addInput($input) || $changed;
+        }
+
+        foreach ($feature->vitePlugins as ['import' => $import, 'plugin' => $plugin]) {
+            $changed = $vite->addPlugin($import, $plugin) || $changed;
+        }
+
+        $vite->save();
 
         return $changed;
     }
