@@ -48,7 +48,7 @@ class Env
             return $this->replace($this->pattern($key), $line);
         }
 
-        $commented = '/^#\s*'.preg_quote($key, '/').'=.*$/m';
+        $commented = '/^#\s*'.preg_quote($key, '/').'=[^\r\n]*/m';
 
         if (preg_match($commented, $this->content)) {
             return $this->replace($commented, $line);
@@ -84,9 +84,12 @@ class Env
         return $this->content;
     }
 
+    /**
+     * [^\r\n] and not ".*$": with CRLF line endings "$" leaves the "\r" inside the value.
+     */
     private function pattern(string $key): string
     {
-        return '/^'.preg_quote($key, '/').'=(.*)$/m';
+        return '/^'.preg_quote($key, '/').'=([^\r\n]*)/m';
     }
 
     private function replace(string $pattern, string $line): bool

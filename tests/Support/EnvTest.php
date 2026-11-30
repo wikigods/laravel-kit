@@ -41,6 +41,23 @@ class EnvTest extends TestCase
     }
 
     #[Test]
+    public function it_works_with_windows_line_endings(): void
+    {
+        file_put_contents($this->project.'/.env', "APP_NAME=Laravel\r\nSESSION_DRIVER=database\r\n# DB_DATABASE=laravel\r\n");
+        $env = new Env($this->project.'/.env');
+
+        $this->assertSame('Laravel', $env->get('APP_NAME'));
+        $this->assertFalse($env->set('APP_NAME', 'Laravel'));
+        $this->assertTrue($env->setMany(['SESSION_DRIVER' => 'file', 'DB_DATABASE' => 'blog', 'QUEUE_CONNECTION' => 'database']));
+        $this->assertFalse($env->setMany(['SESSION_DRIVER' => 'file', 'DB_DATABASE' => 'blog', 'QUEUE_CONNECTION' => 'database']));
+
+        $this->assertSame(
+            "APP_NAME=Laravel\r\nSESSION_DRIVER=file\r\nDB_DATABASE=blog\r\nQUEUE_CONNECTION=database\r\n",
+            $env->content(),
+        );
+    }
+
+    #[Test]
     public function it_uncomments_a_commented_key_instead_of_appending_it(): void
     {
         file_put_contents($this->project.'/.env', "DB_CONNECTION=sqlite\n# DB_DATABASE=laravel\n");

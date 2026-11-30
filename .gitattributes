@@ -1,5 +1,11 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# LF everywhere, also on Windows checkouts: the stubs and the test fixtures
+# are compared byte by byte.
+* text=auto eol=lf
+*.ico binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
 
 # Not shipped with the Composer package
 /docs export-ignore

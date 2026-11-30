@@ -4,6 +4,13 @@ Todos los cambios importantes de `laravel-kit` se documentan en este archivo.
 
 ## Next
 
+## 1.0.1 - 2026-11-30
+
+### Fixed
+
+- `Env` leía el valor con el `\r` final en archivos `.env` con finales de línea de Windows (CRLF). `kit:setup` no reconocía `APP_NAME=Laravel` y la segunda ejecución volvía a escribir.
+- Los tests fallaban en Windows: el repositorio fuerza ahora LF en todos los checkouts.
+
 ## 1.0.0 - 2026-11-30
 
 ### Added
