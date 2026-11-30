@@ -61,6 +61,56 @@ class Composer
     }
 
     /**
+     * Within the constraints of composer.json ("composer update"), or to the
+     * latest version, rewriting the constraint ("composer require" without version).
+     *
+     * @param  array<int, string>  $packages  empty: every package of the project
+     * @return array<int, string>
+     */
+    public function updateCommand(array $packages, bool $latest = false): array
+    {
+        if ($latest && $packages !== []) {
+            return ['composer', 'require', ...$packages, '--with-all-dependencies', '--no-interaction'];
+        }
+
+        return ['composer', 'update', ...$packages, '--with-all-dependencies', '--no-interaction'];
+    }
+
+    /**
+     * @param  array<int, string>  $packages  empty: every direct dependency
+     * @return array<int, string>
+     */
+    public function outdatedCommand(array $packages): array
+    {
+        return ['composer', 'outdated', ...($packages === [] ? ['--direct'] : $packages)];
+    }
+
+    /**
+     * Every package of require and require-dev, without php and the extensions.
+     *
+     * @return array<int, string>
+     */
+    public function directPackages(): array
+    {
+        $json = $this->read();
+
+        return array_values(array_filter(
+            array_keys([...$json['require'] ?? [], ...$json['require-dev'] ?? []]),
+            fn (string $package) => $package !== 'php' && ! str_starts_with($package, 'ext-'),
+        ));
+    }
+
+    /**
+     * The constraint written in composer.json (require or require-dev).
+     */
+    public function constraint(string $package): ?string
+    {
+        $json = $this->read();
+
+        return $json['require'][$package] ?? $json['require-dev'][$package] ?? null;
+    }
+
+    /**
      * One single "composer remove" for the packages that are installed.
      *
      * @param  array<int, string>  $packages

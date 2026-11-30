@@ -1,6 +1,6 @@
 ---
 title: kit:production
-weight: 7
+weight: 8
 ---
 
 Mientras el proyecto está en desarrollo, aunque ya esté en el servidor, seguimos usando `migrate:fresh --seed`. Por eso `kit:setup` no bloquea esos comandos. Cuando el proyecto pasa a producción de verdad:

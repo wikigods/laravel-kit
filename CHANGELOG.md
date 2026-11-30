@@ -4,6 +4,12 @@ Todos los cambios importantes de `laravel-kit` se documentan en este archivo.
 
 ## Next
 
+## 1.2.0 - 2026-11-30
+
+### Added
+
+- Comando `kit:update`: actualiza los paquetes de Composer y npm de los features instalados y del frontend base, dentro de sus restricciones. Opciones `--dry-run`, `--latest`, `--all`, `--composer` y `--npm`. Al terminar actualiza `kit.json`.
+
 ## 1.1.0 - 2026-11-30
 
 ### Added

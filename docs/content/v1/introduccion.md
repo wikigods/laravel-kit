@@ -26,6 +26,7 @@ Comandos:
 | [kit:new](uso-basico/kit-new.md) | `kit:setup` + `kit:install` |
 | [kit:status](uso-basico/kit-status.md) | Qué está instalado |
 | [kit:remove](uso-basico/kit-remove.md) | Quita features instalados |
+| [kit:update](uso-basico/kit-update.md) | Actualiza los paquetes de Composer y npm |
 | [kit:production](uso-basico/kit-production.md) | Código para producción |
 
 > [!IMPORTANT]

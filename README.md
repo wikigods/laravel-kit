@@ -56,6 +56,7 @@ Otros comandos:
 | `kit:new` | `kit:setup` + `kit:install` en un paso |
 | `kit:status` | Qué features están instalados |
 | `kit:remove` | Quita features: sus paquetes y el código que agregó el kit |
+| `kit:update` | Actualiza los paquetes de Composer y npm (`--dry-run`, `--latest`, `--all`) |
 | `kit:production` | Bloquea `migrate:fresh` y demás comandos destructivos en producción |
 
 **Tip: todo lo que genera el kit queda en tu proyecto, así que en producción puedes instalar con `composer install --no-dev`.**

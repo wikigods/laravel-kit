@@ -19,6 +19,7 @@ class Kit
             Commands\NewCommand::class,
             Commands\ProductionCommand::class,
             Commands\RemoveCommand::class,
+            Commands\UpdateCommand::class,
         ];
     }
 

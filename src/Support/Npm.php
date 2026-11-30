@@ -171,6 +171,46 @@ class Npm
     }
 
     /**
+     * Within the ranges of package.json, or to the latest version (pnpm update
+     * --latest / npm install pkg@latest), which rewrites the range.
+     *
+     * @param  array<int, string>  $packages  empty: every package of the project
+     * @return array<int, string>
+     */
+    public function updateCommand(array $packages, bool $latest = false): array
+    {
+        if ($this->manager() === 'pnpm') {
+            return ['pnpm', 'update', ...($latest ? ['--latest'] : []), ...$packages];
+        }
+
+        if ($latest && $packages !== []) {
+            return ['npm', 'install', ...array_map(fn (string $package) => "{$package}@latest", $packages)];
+        }
+
+        return ['npm', 'update', ...$packages];
+    }
+
+    /**
+     * @param  array<int, string>  $packages
+     * @return array<int, string>
+     */
+    public function outdatedCommand(array $packages): array
+    {
+        return [$this->manager(), 'outdated', ...$packages];
+    }
+
+    /**
+     * The range written in package.json (dependencies or devDependencies).
+     */
+    public function constraint(string $package): ?string
+    {
+        $path = $this->basePath.DIRECTORY_SEPARATOR.'package.json';
+        $json = is_file($path) ? (array) json_decode((string) file_get_contents($path), true) : [];
+
+        return $json['dependencies'][$package] ?? $json['devDependencies'][$package] ?? null;
+    }
+
+    /**
      * @param  array<int, string>  $packages
      * @return array<int, string>
      */
