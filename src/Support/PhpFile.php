@@ -68,7 +68,7 @@ class PhpFile
         [$start, $end] = $this->classBody();
         $body = substr($this->content, $start, $end - $start);
 
-        if (preg_match('/^(\s+)use ([^;]+);$/m', $body, $match, PREG_OFFSET_CAPTURE)) {
+        if (preg_match('/^([ \t]+)use ([^;]+);$/m', $body, $match, PREG_OFFSET_CAPTURE)) {
             $traits = array_map('trim', explode(',', $match[2][0]));
 
             if (in_array($short, $traits, true)) {
@@ -98,7 +98,7 @@ class PhpFile
         [$start, $end] = $this->classBody();
         $body = substr($this->content, $start, $end - $start);
 
-        if (! preg_match('/^(\s+)use ([^;]+);\n/m', $body, $match, PREG_OFFSET_CAPTURE)) {
+        if (! preg_match('/^([ \t]+)use ([^;]+);\n/m', $body, $match, PREG_OFFSET_CAPTURE)) {
             return false;
         }
 

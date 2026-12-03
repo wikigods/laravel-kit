@@ -37,6 +37,16 @@ final class Context
         return rtrim($this->basePath.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relative), DIRECTORY_SEPARATOR);
     }
 
+    /**
+     * File of a class of the project: App\Models\User, Tests\TestCase...
+     */
+    public function classPath(string $class): string
+    {
+        $path = str_replace('\\', '/', ltrim($class, '\\'));
+
+        return $this->path((string) preg_replace_callback('/^(App|Tests)\//', fn (array $match) => strtolower($match[0]), $path).'.php');
+    }
+
     public function fakerLocale(): string
     {
         if ($this->fakerLocale) {

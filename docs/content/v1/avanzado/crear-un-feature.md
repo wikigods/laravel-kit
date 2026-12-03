@@ -54,6 +54,7 @@ Para que aparezca en `kit:install`, agrégalo a `Kit::features()`.
 | `addsVitePlugin($import, $plugin)` | Plugin en `vite.config.js` con su import |
 | `hasStubs($carpeta)` | Copia `stubs/features/{carpeta}` al proyecto |
 | `addsTraitToModel($modelo, $trait)` | Trait que agrega a un modelo |
+| `addsTrait($clase, $trait)` | Lo mismo en cualquier clase de `app/` o `tests/` |
 | `appendsToEnv($variables)` | Variables para el `.env` (solo las que faltan) |
 | `registersMiddleware($alias)` | Alias de middleware en `bootstrap/app.php` |
 | `hasSeeder(...$seeders)` | Seeders que se llaman desde `DatabaseSeeder` |

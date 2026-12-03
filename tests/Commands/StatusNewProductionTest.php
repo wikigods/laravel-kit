@@ -61,7 +61,7 @@ class StatusNewProductionTest extends TestCase
         $this->assertMatchesRegularExpression('/kit:setup.*aplicado/', $output);
         $this->assertMatchesRegularExpression('/excel\s*\|\s*kit:install\s*\|\s*✔ 2026-11-30 10:05:00/', $output);
         $this->assertMatchesRegularExpression('/captcha\s*\|\s*kit:add\s*\|\s*disponible/', $output);
-        $this->assertStringContainsString('1 de 33 features instalados', $output);
+        $this->assertStringContainsString('1 de 36 features instalados', $output);
     }
 
     #[Test]

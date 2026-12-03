@@ -4,6 +4,23 @@ Todos los cambios importantes de `laravel-kit` se documentan en este archivo.
 
 ## Next
 
+## 1.3.0 - 2026-12-02
+
+### Added
+
+- Feature `sidebar` (marcado): [wikigods/laravel-sidebar](https://github.com/wikigods/laravel-sidebar) con la plantilla AdminLV y la vista `admin.partials._sidebar`. Necesita `admin`.
+- Feature `assertions` (marcado): [wikigods/laravel-assertions](https://github.com/wikigods/laravel-assertions) en `require-dev`, con su trait en `tests/TestCase.php`.
+- Feature opcional `installer` en `kit:add`: [wikigods/laravel-installer](https://github.com/wikigods/LaravelInstaller).
+- `Feature::addsTrait()` para clases de `app/` y `tests/`.
+
+### Changed
+
+- La propiedad `Feature::$modelTraits` pasa a llamarse `$traits`.
+
+### Fixed
+
+- `PhpFile::removeTrait()` descolocaba la clase cuando el trait era el único.
+
 ## 1.2.1 - 2026-12-02
 
 ### Added

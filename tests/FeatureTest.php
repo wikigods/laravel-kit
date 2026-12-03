@@ -36,7 +36,7 @@ class FeatureTest extends TestCase
         $this->assertSame(['laravel/dusk' => '^8.7'], $feature->devPackages);
         $this->assertSame(['select2' => '^4.1'], $feature->npmPackages);
         $this->assertSame(['permission-config', 'permission-migrations'], $feature->publishTags);
-        $this->assertCount(1, $feature->modelTraits);
+        $this->assertCount(1, $feature->traits);
         $this->assertSame(['RoleSeeder', 'PermissionSeeder'], $feature->seeders);
         $this->assertSame('lang:add', $feature->commands[0]['command']);
     }

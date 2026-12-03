@@ -21,6 +21,7 @@ Sin nombres muestra un menú para elegirlos.
 | `feed` | spatie/laravel-feed | Publica la configuración |
 | `sitemap` | spatie/laravel-sitemap | Publica la configuración |
 | `captcha` | anhskohbo/no-captcha | Publica la configuración y agrega `NOCAPTCHA_SECRET` y `NOCAPTCHA_SITEKEY` al `.env` |
+| `installer` | wikigods/laravel-installer | Publica la configuración, agrega `INSTALLER_TOKEN` e `INSTALLER_UPDATER_ENABLED` al `.env` y `/storage/installed` al `.gitignore` |
 | `paratest` | brianium/paratest | Se instala en `require-dev` |
 
 ### Frontend
@@ -42,6 +43,7 @@ Las variables del `.env` solo se agregan si no existen, así que no se pisan los
 ## Al terminar
 
 - **ban**: agrega el trait `Bannable` a los modelos que se puedan banear.
+- **installer**: abre `/install`. En un servidor público define `INSTALLER_TOKEN` en el `.env` y entra con `/install?token=...`; sin token, cualquiera puede usar el instalador hasta que la aplicación esté instalada.
 - **backup**: programa `backup:run` y `backup:clean` en `routes/console.php`.
 - **socialite**: agrega en `config/services.php` los proveedores que uses además de GitHub.
 - **pwa**: sirve `public/build/sw.js` en `/sw.js` con una ruta y completa el nombre, colores e íconos del manifest en `vite.config.js`.

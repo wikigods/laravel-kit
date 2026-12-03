@@ -58,8 +58,8 @@ abstract class Feature
     /** Folder inside stubs/features with the files to copy. */
     public ?string $stubs = null;
 
-    /** @var array<int, array{model: string, trait: string}> */
-    public array $modelTraits = [];
+    /** @var array<int, array{class: string, trait: string}> */
+    public array $traits = [];
 
     /** @var array<string, string> key => value */
     public array $env = [];
@@ -257,15 +257,23 @@ abstract class Feature
         return $this;
     }
 
-    public function addsTraitToModel(string $model, string $trait): static
+    /**
+     * A trait (and its import) in a class of app/ or tests/.
+     */
+    public function addsTrait(string $class, string $trait): static
     {
-        $entry = ['model' => $model, 'trait' => $trait];
+        $entry = ['class' => $class, 'trait' => $trait];
 
-        if (! in_array($entry, $this->modelTraits, true)) {
-            $this->modelTraits[] = $entry;
+        if (! in_array($entry, $this->traits, true)) {
+            $this->traits[] = $entry;
         }
 
         return $this;
+    }
+
+    public function addsTraitToModel(string $model, string $trait): static
+    {
+        return $this->addsTrait($model, $trait);
     }
 
     /**

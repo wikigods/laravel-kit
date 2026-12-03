@@ -1,0 +1,23 @@
+<!-- Main Sidebar Container -->
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="{{ url(\App\Providers\AppServiceProvider::HOME) }}" class="brand-link">
+        <span class="brand-text fw-light">{{ config('app.name') }}</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        @auth
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                <div class="info">
+                    <span class="d-block text-white">{{ auth()->user()->name }}</span>
+                </div>
+            </div>
+        @endauth
+
+        <!-- The menu is defined in app/Sidebars/AdminSidebar.php -->
+        <nav class="mt-2">
+            {!! $sidebar !!}
+        </nav>
+    </div>
+</aside>

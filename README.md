@@ -41,7 +41,7 @@ Y los paquetes:
 php artisan kit:install
 ```
 
-Muestra un menú con los features que usamos en casi todos los proyectos ya marcados (panel admin con AdminLV, permisos, breadcrumbs, DataTables, Excel, Reverb...). También acepta `--all`, `--only=` y `--except=`.
+Muestra un menú con los features que usamos en casi todos los proyectos ya marcados (panel admin con AdminLV, menú lateral, permisos, breadcrumbs, DataTables, Excel, Reverb...). También acepta `--all`, `--only=` y `--except=`.
 
 Los paquetes que solo se usan en algunos proyectos se instalan por nombre:
 

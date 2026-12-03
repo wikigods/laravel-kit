@@ -35,6 +35,7 @@ class Kit
             Features\LangFeature::class,
             Features\AuthFeature::class,
             Features\AdminFeature::class,
+            Features\SidebarFeature::class,
             Features\FrontendFeature::class,
             Features\PermissionFeature::class,
             Features\ActivityLogFeature::class,
@@ -47,6 +48,7 @@ class Kit
             Features\AiFeature::class,
             Features\DevToolsFeature::class,
             Features\TestingFeature::class,
+            Features\AssertionsFeature::class,
             Features\BlueprintFeature::class,
         ];
     }
@@ -77,6 +79,7 @@ class Kit
             Features\Optional\FeedFeature::class,
             Features\Optional\SitemapFeature::class,
             Features\Optional\CaptchaFeature::class,
+            Features\Optional\InstallerFeature::class,
             Features\Optional\ParatestFeature::class,
             Features\Optional\CalendarFeature::class,
             Features\Optional\DropzoneFeature::class,

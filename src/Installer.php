@@ -252,8 +252,8 @@ class Installer
     {
         $changed = false;
 
-        foreach ($feature->modelTraits as ['model' => $model, 'trait' => $trait]) {
-            $path = $this->context->path(str_replace('\\', '/', preg_replace('/^App\\\\/', 'app/', $model)).'.php');
+        foreach ($feature->traits as ['class' => $class, 'trait' => $trait]) {
+            $path = $this->context->classPath($class);
 
             if (! is_file($path)) {
                 continue;
