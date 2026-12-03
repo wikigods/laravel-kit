@@ -30,7 +30,7 @@ php artisan kit:remove permission excel --force
 - Los archivos publicados en `config/`.
 - Las migraciones publicadas. Si ya migraste, crea una migración que borre sus tablas.
 - Lo que generaron sus comandos: las vistas de `ui:auth`, `tests/Browser` de Dusk, los archivos de `lang/`...
-- Las variables que agregó al `.env`.
+- Las variables que agregó al `.env`. La excepción es `realtime`: `BROADCAST_CONNECTION` vuelve a `log`, porque sin Reverb la aplicación no arrancaría.
 
 > [!WARNING]
 > `core` y `lang` no se pueden quitar: el kit los instala siempre.

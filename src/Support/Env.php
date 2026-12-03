@@ -41,8 +41,10 @@ class Env
         $line = $key.'='.$this->format($value);
 
         if ($this->has($key)) {
+            $unique = $this->removeRepeated($key);
+
             if ($this->get($key) === $value) {
-                return false;
+                return $unique;
             }
 
             return $this->replace($this->pattern($key), $line);
@@ -90,6 +92,28 @@ class Env
     private function pattern(string $key): string
     {
         return '/^'.preg_quote($key, '/').'=([^\r\n]*)/m';
+    }
+
+    /**
+     * Keeps only the first line of a key that is written more than once.
+     */
+    private function removeRepeated(string $key): bool
+    {
+        $seen = false;
+        $content = (string) preg_replace_callback(
+            '/^'.preg_quote($key, '/').'=[^\r\n]*(?:\r?\n|\z)/m',
+            function (array $match) use (&$seen) {
+                $line = $seen ? '' : $match[0];
+                $seen = true;
+
+                return $line;
+            },
+            $this->content,
+        );
+        $changed = $content !== $this->content;
+        $this->content = $content;
+
+        return $changed;
     }
 
     private function replace(string $pattern, string $line): bool

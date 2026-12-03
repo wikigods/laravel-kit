@@ -103,6 +103,14 @@ abstract class Feature
         //
     }
 
+    /**
+     * Runs in kit:remove before the packages are uninstalled.
+     */
+    public function beforeRemove(Context $context): void
+    {
+        //
+    }
+
     public function name(string $name): static
     {
         $this->name = $name;

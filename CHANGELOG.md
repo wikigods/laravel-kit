@@ -4,6 +4,19 @@ Todos los cambios importantes de `laravel-kit` se documentan en este archivo.
 
 ## Next
 
+## 1.2.1 - 2026-12-02
+
+### Added
+
+- Hook `beforeRemove()` en `Feature`, que se ejecuta en `kit:remove` antes de desinstalar los paquetes.
+
+### Fixed
+
+- `realtime` dejaba `BROADCAST_CONNECTION=reverb` sin las claves `REVERB_*` y cualquier comando de artisan fallaba con `Failed to create broadcaster for connection "reverb"`. Ahora crea las claves antes de activar la conexión y publica `config/reverb.php`.
+- `BROADCAST_CONNECTION` quedaba repetido en el `.env` en Windows. `Env::set()` deja una sola línea por clave.
+- `kit:install --only=realtime --force` ya no repite `configureEcho()` en `app.js`.
+- `kit:remove realtime` devuelve `BROADCAST_CONNECTION` a `log` y quita Echo de `app.js`. Antes la aplicación dejaba de arrancar.
+
 ## 1.2.0 - 2026-11-30
 
 ### Added

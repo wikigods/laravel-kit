@@ -43,6 +43,7 @@ class Uninstaller
         $kept = [];
 
         foreach ($features as $feature) {
+            $feature->beforeRemove($this->context);
             $this->removeTraits($feature);
             $this->removeMiddleware($feature);
             $this->removeSeeders($feature);

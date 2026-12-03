@@ -41,6 +41,17 @@ class EnvTest extends TestCase
     }
 
     #[Test]
+    public function setting_a_repeated_key_leaves_it_once(): void
+    {
+        file_put_contents($this->project.'/.env', "BROADCAST_CONNECTION=log\nAPP_ENV=local\r\nBROADCAST_CONNECTION=reverb");
+        $env = new Env($this->project.'/.env');
+
+        $this->assertTrue($env->set('BROADCAST_CONNECTION', 'reverb'));
+        $this->assertFalse($env->set('BROADCAST_CONNECTION', 'reverb'));
+        $this->assertSame("BROADCAST_CONNECTION=reverb\nAPP_ENV=local\r\n", $env->content());
+    }
+
+    #[Test]
     public function it_works_with_windows_line_endings(): void
     {
         file_put_contents($this->project.'/.env', "APP_NAME=Laravel\r\nSESSION_DRIVER=database\r\n# DB_DATABASE=laravel\r\n");

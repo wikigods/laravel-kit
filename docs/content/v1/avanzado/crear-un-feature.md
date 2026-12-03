@@ -88,7 +88,7 @@ Si el archivo ya existe en el proyecto no se toca, salvo con `--force`.
 
 ## Hooks
 
-Para lo que no cubren los métodos anteriores, sobrescribe `beforeInstall()` o `afterInstall()`. Reciben el `Context` con la ruta del proyecto y las opciones:
+Para lo que no cubren los métodos anteriores, sobrescribe `beforeInstall()`, `afterInstall()` o `beforeRemove()` (este último lo ejecuta `kit:remove` antes de desinstalar los paquetes). Reciben el `Context` con la ruta del proyecto y las opciones:
 
 ```php
 use Wikigods\LaravelKit\Context;

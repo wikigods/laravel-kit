@@ -5,6 +5,7 @@ namespace Wikigods\LaravelKit;
 use Illuminate\Contracts\Process\ProcessResult;
 use Illuminate\Support\Facades\Process;
 use RuntimeException;
+use Wikigods\LaravelKit\Support\Env;
 
 /**
  * What every setup step needs: the project path and the chosen options.
@@ -19,6 +20,9 @@ final class Context
         'en' => 'en_US',
         'pt' => 'pt_BR',
     ];
+
+    /** @var array<string, string> */
+    private array $env = [];
 
     public function __construct(
         public readonly string $basePath,
@@ -47,6 +51,21 @@ final class Context
     }
 
     /**
+     * Sets a key of .env also for the commands that run next: they inherit the
+     * environment of this process, which Laravel does not overwrite with .env.
+     */
+    public function setEnv(string $key, string $value): void
+    {
+        if (is_file($path = $this->path('.env'))) {
+            $env = new Env($path);
+            $env->set($key, $value);
+            $env->save();
+        }
+
+        $this->env[$key] = $value;
+    }
+
+    /**
      * Runs "php artisan ..." in the project and fails loudly if it does not succeed.
      *
      * @param  array<int, string>  $arguments
@@ -61,7 +80,7 @@ final class Context
      */
     public function run(array $command): ProcessResult
     {
-        $result = Process::path($this->basePath)->forever()->run($command);
+        $result = Process::path($this->basePath)->env($this->env)->forever()->run($command);
 
         if ($result->failed()) {
             $shown = implode(' ', array_slice($command, $command[0] === PHP_BINARY ? 1 : 0));

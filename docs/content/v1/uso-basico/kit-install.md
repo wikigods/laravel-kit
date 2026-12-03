@@ -55,7 +55,7 @@ Además de instalar los paquetes:
 - **breadcrumbs**: publica la configuración con la vista `admin.partials._breadcrumbs`, crea esa vista y `routes/breadcrumbs.php`.
 - **data-tables**: publica la configuración y agrega DataTables a `bootstrap.js` (después del bloque de `admin`).
 - **pdf**, **excel**: publican su configuración.
-- **realtime**: ejecuta `install:broadcasting --reverb`.
+- **realtime**: crea las claves `REVERB_*` en el `.env`, publica `config/reverb.php` y ejecuta `install:broadcasting --reverb`. El servidor de WebSockets se levanta con `php artisan reverb:start`.
 - **testing**: ejecuta `dusk:install`.
 
 Los paquetes de Composer se instalan con un solo `composer require` (y otro con `--dev`), y los de npm con un solo `pnpm add -D` o `npm install --save-dev`.
